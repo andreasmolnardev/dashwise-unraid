@@ -1,0 +1,35 @@
+<Container>
+  <Name>dashwise</Name>
+  <Repository>andreasmolnardev/dashwise:stable</Repository>
+  <Network>bridge</Network>
+  <Console>on</Console>
+  <Restart>unless-stopped</Restart>
+
+  <Port>
+    <HostPort>3016</HostPort>
+    <ContainerPort>3000</ContainerPort>
+    <Protocol>tcp</Protocol>
+  </Port>
+
+  <Environment>
+    <Variable>
+      <Name>PB_ADMIN_EMAIL</Name>
+      <Default>default@dashwise.local</Default>
+      <Mode>edit</Mode>
+    </Variable>
+    <Variable>
+      <Name>PB_ADMIN_PASSWORD</Name>
+      <Default>DashwiseIsAwesome</Default>
+      <Mode>edit</Mode>
+    </Variable>
+    <Variable>
+      <Name>NEXT_PUBLIC_PB_URL</Name>
+      <Default>http://pocketbase:8090</Default>
+      <Mode>edit</Mode>
+    </Variable>
+  </Environment>
+
+  <WebUI>http://[IP]:3016</WebUI>
+  <Description>Dashwise frontend container</Description>
+  <Support>https://github.com/andreasmolnardev/dashwise-next</Support>
+</Container>

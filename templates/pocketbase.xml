@@ -1,0 +1,35 @@
+<Container>
+  <Name>pocketbase</Name>
+  <Repository>andreasmolnardev/dashwise-pb:stable</Repository>
+  <Network>bridge</Network>
+  <Console>on</Console>
+  <Restart>unless-stopped</Restart>
+
+  <Volume>
+    <HostDir>/mnt/user/appdata/pocketbase</HostDir>
+    <ContainerDir>/app/pb_data</ContainerDir>
+    <Mode>rw</Mode>
+  </Volume>
+
+  <Port>
+    <HostPort>8092</HostPort>
+    <ContainerPort>8090</ContainerPort>
+    <Protocol>tcp</Protocol>
+  </Port>
+
+  <Environment>
+    <Variable>
+      <Name>PB_ADMIN_EMAIL</Name>
+      <Default>default@dashwise.local</Default>
+      <Mode>edit</Mode>
+    </Variable>
+    <Variable>
+      <Name>PB_ADMIN_PASSWORD</Name>
+      <Default>DashwiseIsAwesome</Default>
+      <Mode>edit</Mode>
+    </Variable>
+  </Environment>
+
+  <Description>PocketBase database container for Dashwise</Description>
+  <Support>https://github.com/andreasmolnardev/dashwise-next</Support>
+</Container>

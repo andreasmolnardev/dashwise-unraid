@@ -1,0 +1,39 @@
+<Container>
+  <Name>jobs</Name>
+  <Repository>andreasmolnardev/dashwise-jobs:stable</Repository>
+  <Network>bridge</Network>
+  <Console>on</Console>
+  <Restart>unless-stopped</Restart>
+
+  <Port>
+    <HostPort>3001</HostPort>
+    <ContainerPort>3001</ContainerPort>
+    <Protocol>tcp</Protocol>
+  </Port>
+
+  <Environment>
+    <Variable>
+      <Name>PB_URL</Name>
+      <Default>http://pocketbase:8090</Default>
+      <Mode>edit</Mode>
+    </Variable>
+    <Variable>
+      <Name>DASHWISE_URL</Name>
+      <Default>http://dashwise:3000</Default>
+      <Mode>edit</Mode>
+    </Variable>
+    <Variable>
+      <Name>PB_ADMIN_EMAIL</Name>
+      <Default>default@dashwise.local</Default>
+      <Mode>edit</Mode>
+    </Variable>
+    <Variable>
+      <Name>PB_ADMIN_PASSWORD</Name>
+      <Default>DashwiseIsAwesome</Default>
+      <Mode>edit</Mode>
+    </Variable>
+  </Environment>
+
+  <Description>Background jobs container for Dashwise</Description>
+  <Support>https://github.com/andreasmolnardev/dashwise-next</Support>
+</Container>
